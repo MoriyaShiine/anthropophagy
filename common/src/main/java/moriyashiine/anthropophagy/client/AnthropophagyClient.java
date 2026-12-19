@@ -7,7 +7,8 @@ import moriyashiine.anthropophagy.common.init.AnthropophagyEntityTypes;
 import moriyashiine.strawberrylib.api.event.client.AddNightVisionScaleEvent;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
-import net.minecraft.client.renderer.entity.EntityRenderers;
+
+import static moriyashiine.strawberrylib.api.module.SLibClientRegistries.registerEntityRenderer;
 
 public class AnthropophagyClient implements ClientModInitializer {
 	@Override
@@ -18,7 +19,7 @@ public class AnthropophagyClient implements ClientModInitializer {
 
 	private void initEntities() {
 		ModelLayerRegistry.registerModelLayer(PigluttonModel.MODEL_LAYER, PigluttonModel::createBodyLayer);
-		EntityRenderers.register(AnthropophagyEntityTypes.PIGLUTTON, PigluttonRenderer::new);
+		registerEntityRenderer(AnthropophagyEntityTypes.PIGLUTTON, PigluttonRenderer::new);
 	}
 
 	private void initEvents() {

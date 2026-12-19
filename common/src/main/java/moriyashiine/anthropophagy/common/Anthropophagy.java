@@ -19,7 +19,7 @@ public class Anthropophagy implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
-		MidnightConfig.init(MOD_ID, AnthropophagyConfig.class);
+		MidnightConfig.register(MOD_ID, AnthropophagyConfig.class);
 		SLib.init(MOD_ID);
 		initRegistries();
 		initEvents();

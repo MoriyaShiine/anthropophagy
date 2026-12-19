@@ -2,7 +2,6 @@ package moriyashiine.anthropophagy.common.world.entity.ai.navigation;
 
 import moriyashiine.anthropophagy.common.world.entity.monster.Piglutton;
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
 import net.minecraft.world.entity.ai.util.GoalUtils;
 import net.minecraft.world.level.Level;
@@ -68,7 +67,7 @@ public class PigluttonPathNavigation extends GroundPathNavigation {
 	private boolean shouldJumpToNextNode(Vec3 currentPos) {
 		if (path.getNextNodeIndex() + 1 < path.getNodeCount()) {
 			Vec3 currentNodePosition = Vec3.atBottomCenterOf(path.getNextNodePos());
-			if (currentPos.closerThan(currentNodePosition, Mth.clamp(mob.getBbWidth(), 0, 1.5))) {
+			if (currentPos.closerThan(currentNodePosition, Math.clamp(mob.getBbWidth(), 0, 1.5))) {
 				if (canMoveDirectly(currentPos, path.getNextEntityPos(mob))) {
 					return true;
 				}

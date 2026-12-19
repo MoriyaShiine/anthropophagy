@@ -7,6 +7,7 @@ import moriyashiine.anthropophagy.common.world.item.KnifeItem;
 import moriyashiine.anthropophagy.common.world.item.TetheredHeartItem;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.*;
 
@@ -36,7 +37,8 @@ public class AnthropophagyItems {
 			.food(AnthropophagyFoods.TETHERED_HEART));
 
 	public static final Item PIGLUTTON_SPAWN_EGG = registerItem(AnthropophagyItemIds.PIGLUTTON_SPAWN_EGG, SpawnEggItem::new, properties()
-			.spawnEgg(AnthropophagyEntityTypes.PIGLUTTON));
+			.spawns(AnthropophagyEntityTypes.PIGLUTTON)
+			.dispensed(DispenseBehaviorIds.SPAWN_EGG));
 
 	public static void init() {
 		TAB = registerCreativeModeTab(FabricCreativeModeTab.builder().title(Component.translatable("itemGroup." + Anthropophagy.MOD_ID)).icon(AnthropophagyItems.IRON_KNIFE::getDefaultInstance).displayItems((_, output) -> {
